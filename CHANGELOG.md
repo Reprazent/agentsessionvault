@@ -1,3 +1,9 @@
+## [0.5.3](https://github.com/Reprazent/agentsessionvault/compare/v0.5.2...v0.5.3) (2026-11-30)
+
+### Bug Fixes
+
+* don't prompt to unlock when the passphrase is set ([6d2bbc3](https://github.com/Reprazent/agentsessionvault/commit/6d2bbc3be04320035105b1c53eca958bd80d5fe9))
+
 ## [0.5.2](https://github.com/Reprazent/agentsessionvault/compare/v0.5.1...v0.5.2) (2026-11-15)
 
 ### Bug Fixes
