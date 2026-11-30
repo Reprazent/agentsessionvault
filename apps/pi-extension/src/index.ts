@@ -157,7 +157,9 @@ export function extension(pi: ExtensionAPI, opts: { devBuild?: string } = {}): v
     } else if (step === "setup" && !o.notedSignedOut) {
       o.notedSignedOut = true;
       ctx.ui.notify("Vault: signed in, no account yet. /vault setup creates it.", "info");
-    } else if (step === "unlock" && !o.offeredUnlock && ctx.mode === "tui") {
+    } else if (step === "unlock" && !o.offeredUnlock && ctx.mode === "tui" && !process.env.AGENTSESSIONVAULT_PASSPHRASE) {
+      // With the variable set, a daemon this Pi started unlocks itself a
+      // moment after it answers; the status line shows when it has.
       o.offeredUnlock = true;
       void run(ctx, (u) => unlock(call, u, { status: v.status }));
     }

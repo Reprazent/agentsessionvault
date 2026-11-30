@@ -36,7 +36,7 @@ The footer then reads `vault: synced`. From then on, every Pi session is pushed 
 
 ### Day to day
 
-The vault runs a small background daemon that holds your keys. Pi starts it and it stops 5 seconds after the last Pi window closes. Keys only live in memory, so when the daemon starts again, Pi asks for the passphrase once. Press escape to skip it; sessions then just don't sync until you `/vault unlock`.
+The vault runs a small background daemon that holds your keys. Pi starts it and it stops 5 seconds after the last Pi window closes. Keys only live in memory, so when the daemon starts again, Pi asks for the passphrase once, unless `AGENTSESSIONVAULT_PASSPHRASE` is set: then the daemon unlocks with it and the status line shows when it has. Press escape to skip it; sessions then just don't sync until you `/vault unlock`.
 
 | Command | |
 |---|---|

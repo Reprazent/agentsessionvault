@@ -16,6 +16,8 @@ async function until(cond: () => boolean, ms = 2000) {
 }
 
 let server: DaemonServer | undefined;
+// Tests set it themselves; the shell running them may have it.
+delete process.env.AGENTSESSIONVAULT_PASSPHRASE;
 const env = { ...process.env };
 afterEach(async () => {
   await server?.close();
@@ -204,6 +206,18 @@ test("in the TUI, a locked daemon asks for the passphrase once per process", asy
   expect(again.asked).toEqual([]);
   expect(once().offeredUnlock).toBe(true);
   await again.emit("session_shutdown");
+});
+
+test("with AGENTSESSIONVAULT_PASSPHRASE set, a locked daemon doesn't prompt", async () => {
+  await daemonAt({ status: async () => ({ signedIn: true, email: "me@x.io", account: true, unlocked: false }) });
+  process.env.AGENTSESSIONVAULT_PASSPHRASE = "correct horse battery staple";
+  const pi = fakePi(undefined, [], "tui");
+  await pi.emit("session_start");
+  await until(() => pi.statuses.at(-1) === "vault: locked");
+  await sleep(20);
+  expect(pi.asked).toEqual([]);
+  expect(once().offeredUnlock).toBe(false);
+  await pi.emit("session_shutdown");
 });
 
 test("notes a signed-out daemon and a version mismatch once", async () => {
